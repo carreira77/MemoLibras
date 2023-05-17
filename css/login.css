@@ -1,0 +1,57 @@
+.login-form {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    /*visualização total da altura da tela*/
+    justify-content: center;
+}
+
+.login_header {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.login_header img {
+    width: 200px;
+    padding-bottom: 20px;
+}
+
+.login_header h1 {
+    color: #555050;
+    font-size: 2.5em;
+}
+
+.login_input {
+    border: 2px solid #555050;
+    border-radius: 8px;
+    color: #555050;
+    font-size: 1em;
+    margin-bottom: 15px;
+    width: 100%;
+    /*max-width=limita o width para não aparecer na horizintal 100%*/
+    max-width: 350px;
+    outline: none;
+    padding: 15px;
+    text-transform: uppercase;
+}
+
+.login_button {
+    background-color: #a80707;
+    border-radius: 8px;
+    color: #f7f5f5;
+    cursor: pointer;
+    font-size: 1.5em;
+    width: 100%;
+    max-width: 250px;
+    padding: 15px;
+}
+
+.login_button:disabled {
+    background-color: #d6c9c9;
+    color: #9c9797;
+    cursor: auto;
+}
