@@ -11,7 +11,7 @@ const validateInput = ({ target }) => {
 }
 
 const handleSubmit = (event) => {
-    event.preventDefault();
+    event.preventDefault(); //evita recarregar o evento de submit do form//
 
     localStorage.setItem('jogador', input.value);
     window,location = 'pages/jogo.html';

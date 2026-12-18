@@ -2,8 +2,7 @@
     align-items: center;
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    /*visualização total da altura da tela*/
+    height: 100vh; /*visualização total da altura da tela*/
     justify-content: center;
 }
 
@@ -32,8 +31,7 @@
     font-size: 1em;
     margin-bottom: 15px;
     width: 100%;
-    /*max-width=limita o width para não aparecer na horizintal 100%*/
-    max-width: 350px;
+    max-width: 350px; /*max-width=limita o width para não aparecer na horizintal 100%*/
     outline: none;
     padding: 15px;
     text-transform: uppercase;
