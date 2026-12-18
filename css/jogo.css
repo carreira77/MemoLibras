@@ -1,4 +1,4 @@
-.grade {
+.grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 15px;
@@ -22,18 +22,26 @@
     width: 100%;
     height: 100%;
     position: absolute;
+    background-size: cover;
+    background-position: center;
+    border: 2px solid rgb(94, 108, 236);
+    border-radius: 15px;
+
+
 }
 
-    .front {
-        background-color: #0f9e57;
-    }
+.front {
+    
+    transform: rotateY(180deg);
 
-    .back {
-        background-image: url('../img/back.png');
-        background-size: cover;
-        background-position: center;
+}
 
-    }
-    .card:hover{
-        transform: rotateY(180deg);
-    }
+.back {
+    background-image: url('../img/back.png');
+    backface-visibility: hidden;
+
+}
+
+.card:hover {
+    transform: rotateY(180deg);
+}
