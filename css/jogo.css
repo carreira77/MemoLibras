@@ -10,8 +10,7 @@
 
 .card {
     aspect-ratio: 1/1;
-    width: 100%;
-    background-color: red;
+    width: 100%; 
     border-radius: 15px;
     position: relative;
     transition: all 400ms ease;
@@ -31,17 +30,17 @@
 }
 
 .front {
-    
+    background-color: #f0f0f0;
     transform: rotateY(180deg);
 
 }
 
 .back {
-    background-image: url('../img/back.png');
+    background-image: url('../img/Back.png');
     backface-visibility: hidden;
 
 }
 
-.card:hover {
+.reveal-card {
     transform: rotateY(180deg);
 }

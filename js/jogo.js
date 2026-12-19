@@ -1,4 +1,6 @@
-const grid = document.querySelector('.grid')
+
+
+const grid = document.querySelector('.grid');
 
 const characters = [
 '0',
@@ -11,6 +13,9 @@ const characters = [
 '7',
 '8',
 '9',
+];
+
+const characters2 = [
 '0L',
 '1L',
 '2L',
@@ -29,6 +34,15 @@ const createElement = (tag, className) => {
     return element;
 }
 
+const revealCard = ({ target }) => {
+
+    if (target.parentNode.className.includes('reveal-card')) {
+        return;
+    }   
+
+    target.parentNode.classList.add('reveal-card');
+    }
+
 const createCard = (character) => {
     const card = createElement('div', 'card');
     const front = createElement('div', 'face front');
@@ -39,15 +53,22 @@ const createCard = (character) => {
     card.appendChild(front);
     card.appendChild(back);
 
+    card.addEventListener('click', () => {
+        card.classList.toggle('reveal-card');
+    });
+
     return card;
 
 }
 
 const loadGame = () => {
-    duplicateCharacters = [...characters, ...characters];
+    const duplicateCharacters = [...characters2, ...characters];
 
-    characters.forEach((character) => {
+    const shuffledArray = duplicateCharacters.sort( () => Math.random() - 0.5);
 
+
+
+    shuffledArray.forEach((character) => {
         const card = createCard(character);
         grid.appendChild(card);
 
