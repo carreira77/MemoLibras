@@ -20,7 +20,7 @@
 }
 
 .login_header h1 {
-    color: #555050;
+    color: #ec51b1;
     font-size: 2.5em;
 }
 
@@ -38,7 +38,7 @@
 }
 
 .login_button {
-    background-color: #a80707;
+    background-color: #0b08c4;
     border-radius: 8px;
     color: #f7f5f5;
     cursor: pointer;
@@ -52,4 +52,10 @@
     background-color: #d6c9c9;
     color: #9c9797;
     cursor: auto;
+}
+
+.carreira {
+    color: #d67b13;
+    font-size: 0.8em;
+    margin-top: 20px;
 }
