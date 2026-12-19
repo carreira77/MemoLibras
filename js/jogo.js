@@ -3,16 +3,11 @@
 const grid = document.querySelector('.grid');
 
 const characters = [
-  '0', '0L',
-  '1', '1L',
-  '2', '2L',
-  '3', '3L',
-  '4', '4L',
-  '5', '5L',
-  '6', '6L',
-  '7', '7L',
-  '8', '8L',
-  '9', '9L'
+  '0', '0L', '1', '1L',
+  '2', '2L', '3', '3L',
+  '4', '4L', '5', '5L',
+  '6', '6L', '7', '7L',
+  '8', '8L', '9', '9L'
 ];
 
 const createElement = (tag, className) => {
