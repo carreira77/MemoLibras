@@ -3,77 +3,97 @@
 const grid = document.querySelector('.grid');
 
 const characters = [
-'0',
-'1',
-'2',
-'3',
-'4',
-'5',
-'6',
-'7',
-'8',
-'9',
-];
-
-const characters2 = [
-'0L',
-'1L',
-'2L',
-'3L',
-'4L',
-'5L',
-'6L',
-'7L',
-'8L',
-'9L'
+  '0', '0L',
+  '1', '1L',
+  '2', '2L',
+  '3', '3L',
+  '4', '4L',
+  '5', '5L',
+  '6', '6L',
+  '7', '7L',
+  '8', '8L',
+  '9', '9L'
 ];
 
 const createElement = (tag, className) => {
-    const element = document.createElement(tag);
-    element.className = className;
-    return element;
-}
+  const element = document.createElement(tag);
+  element.className = className;
+  return element;
+};
+
+let firstCard = '';
+let secondCard = '';
+
+// Remove o 'L' final para agrupar '2' e '2L' no mesmo par
+const getPairKey = (character) => character.replace(/L$/i, '');
+
+const checkCards = () => {
+  const firstCharacter = firstCard.getAttribute('data-character');
+  const secondCharacter = secondCard.getAttribute('data-character');
+
+  if (firstCharacter === secondCharacter) {
+    firstCard.firstChild.classList.add('disabled-card');
+    secondCard.firstChild.classList.add('disabled-card');
+
+    // Resetar as cartas selecionadas para permitir os próximos pares
+    firstCard = '';
+    secondCard = '';
+  } else {
+    setTimeout(() => {
+      firstCard.classList.remove('reveal-card');
+      secondCard.classList.remove('reveal-card');
+
+      firstCard = '';
+      secondCard = '';
+    }, 1000);
+  }
+};
 
 const revealCard = ({ target }) => {
+  const card = target.parentNode;
 
-    if (target.parentNode.className.includes('reveal-card')) {
-        return;
-    }   
+  // Evita clicar em carta já virada ou se já houver 2 cartas em verificação
+  if (!card.classList.contains('card') || card.classList.contains('reveal-card') || secondCard !== '') {
+    return;
+  }
 
-    target.parentNode.classList.add('reveal-card');
-    }
+  if (firstCard === '') {
+    card.classList.add('reveal-card');
+    firstCard = card;
+  } else if (secondCard === '') {
+    card.classList.add('reveal-card');
+    secondCard = card;
+
+    checkCards();
+  }
+};
 
 const createCard = (character) => {
-    const card = createElement('div', 'card');
-    const front = createElement('div', 'face front');
-    const back = createElement('div', 'face back');
+  const card = createElement('div', 'card');
+  const front = createElement('div', 'face front');
+  const back = createElement('div', 'face back');
 
-    front.style.backgroundImage = `url('../img/${character}.png')`;
-    
-    card.appendChild(front);
-    card.appendChild(back);
+  // A imagem continua usando '2.png' ou '2L.png'
+  front.style.backgroundImage = `url('../img/${character}.png')`;
 
-    card.addEventListener('click', () => {
-        card.classList.toggle('reveal-card');
-    });
+  card.appendChild(front);
+  card.appendChild(back);
 
-    return card;
+  card.addEventListener('click', revealCard);
 
-}
+  // O atributo guarda apenas a chave do par ('2' para '2' e '2L')
+  card.setAttribute('data-character', getPairKey(character));
+
+  return card;
+};
 
 const loadGame = () => {
-    const duplicateCharacters = [...characters2, ...characters];
+  const shuffledArray = [...characters].sort(() => Math.random() - 0.5);
 
-    const shuffledArray = duplicateCharacters.sort( () => Math.random() - 0.5);
-
-
-
-    shuffledArray.forEach((character) => {
-        const card = createCard(character);
-        grid.appendChild(card);
-
-    });
-
-}
+  shuffledArray.forEach((character) => {
+    const card = createCard(character);
+    grid.appendChild(card);
+  });
+};
 
 loadGame();
